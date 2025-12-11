@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau cours{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>Ajouter un cours</h1>
+            <p class="page-meta">Créez un nouveau cours avec son titre et sa description.</p>
+        </div>
+        <a class="button-link" href="{{ path('course_index') }}">↩ Retour</a>
+    </div>
+
+    <div class="surface">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <div class="form-actions">
+                <a class="button-link" href="{{ path('course_index') }}">Annuler</a>
+                <button type="submit">Enregistrer</button>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des étudiants{% endblock %}
+
+{% block body %}
+    <h1>Étudiants</h1>
+
+    <div class="search-bar">
+        <form method="get">
+            <input type="text" name="q" value="{{ search }}" placeholder="Rechercher par nom ou email">
+            <button type="submit">Rechercher</button>
+        </form>
+        {% if is_granted('ROLE_PROF') %}
+            <a class="button-link" href="{{ path('student_new') }}">Ajouter un étudiant</a>
+        {% endif %}
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.firstName }}</td>
+                <td>{{ student.lastName }}</td>
+                <td>{{ student.email }}</td>
+                <td class="actions">
+                    <a class="button-link" href="{{ path('student_show', {'id': student.id}) }}">Voir</a>
+                    {% if is_granted('ROLE_PROF') %}
+                        <a class="button-link" href="{{ path('student_edit', {'id': student.id}) }}">Modifier</a>
+                        <form method="post" action="{{ path('student_delete', {'id': student.id}) }}" onsubmit="return confirm('Supprimer cet étudiant ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ student.id) }}">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Aucun étudiant.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if totalPages > 1 %}
+        <div class="pagination">
+            {% for p in 1..totalPages %}
+                {% if p == page %}
+                    <span class="current">{{ p }}</span>
+                {% else %}
+                    <a href="{{ path('student_index', {page: p, q: search}) }}">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

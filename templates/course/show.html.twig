@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails cours{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>{{ course.title }}</h1>
+            <p class="page-meta">{{ course.description }}</p>
+        </div>
+        <div class="toolbar">
+            {% if is_granted('ROLE_PROF') %}
+                <a class="button-link" href="{{ path('course_edit', {'id': course.id}) }}">Modifier</a>
+            {% endif %}
+            <a class="button-link" href="{{ path('course_index') }}">↩ Retour</a>
+        </div>
+    </div>
+
+    <div class="surface">
+        <div class="page-header" style="margin-bottom: 0.5rem;">
+            <h2>Absences liées</h2>
+            <span class="pill">{{ course.absences|length }} élément(s)</span>
+        </div>
+        <ul>
+            {% for absence in course.absences %}
+                <li>{{ absence.date|date('Y-m-d H:i') }} — {{ absence.reason }} ({{ absence.student }})</li>
+            {% else %}
+                <li>Aucune absence</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

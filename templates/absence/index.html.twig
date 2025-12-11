@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des absences{% endblock %}
+
+{% block body %}
+    <h1>Absences</h1>
+
+    <div class="search-bar">
+        {% if is_granted('ROLE_PROF') %}
+            <a class="button-link" href="{{ path('absence_new') }}">Ajouter une absence</a>
+        {% endif %}
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Motif</th>
+            <th>Étudiant</th>
+            <th>Cours</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for absence in absences %}
+            <tr>
+                <td>{{ absence.id }}</td>
+                <td>{{ absence.date ? absence.date|date('Y-m-d H:i') : '' }}</td>
+                <td>{{ absence.reason }}</td>
+                <td>{{ absence.student }}</td>
+                <td>{{ absence.course }}</td>
+                <td class="actions">
+                    <a class="button-link" href="{{ path('absence_show', {'id': absence.id}) }}">Voir</a>
+                    {% if is_granted('ROLE_PROF') %}
+                        <a class="button-link" href="{{ path('absence_edit', {'id': absence.id}) }}">Modifier</a>
+                        <form method="post" action="{{ path('absence_delete', {'id': absence.id}) }}" onsubmit="return confirm('Supprimer cette absence ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ absence.id) }}">
+                            <button type="submit">Supprimer</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">Aucune absence.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if totalPages > 1 %}
+        <div class="pagination">
+            {% for p in 1..totalPages %}
+                {% if p == page %}
+                    <span class="current">{{ p }}</span>
+                {% else %}
+                    <a href="{{ path('absence_index', {page: p}) }}">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

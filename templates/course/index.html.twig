@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des cours{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>Cours</h1>
+            <p class="page-meta">Pilotez vos enseignements, recherchez et gérez les cours en quelques clics.</p>
+        </div>
+        <div class="toolbar">
+            <span class="pill">Total : {{ total }}</span>
+            {% if is_granted('ROLE_PROF') %}
+                <a class="button-link" href="{{ path('course_new') }}">+ Ajouter un cours</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="surface">
+        <div class="search-bar">
+            <form method="get" class="toolbar" style="flex:1">
+                <input type="text" name="q" value="{{ search }}" placeholder="Rechercher par titre">
+                <button type="submit">Rechercher</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for course in courses %}
+                <tr>
+                    <td>{{ course.id }}</td>
+                    <td><span class="tag">#{{ course.id }}</span> {{ course.title }}</td>
+                    <td>{{ course.description }}</td>
+                    <td class="actions">
+                        <a class="button-link" href="{{ path('course_show', {'id': course.id}) }}">Voir</a>
+                        {% if is_granted('ROLE_PROF') %}
+                            <a class="button-link" href="{{ path('course_edit', {'id': course.id}) }}">Modifier</a>
+                            <form method="post" action="{{ path('course_delete', {'id': course.id}) }}" onsubmit="return confirm('Supprimer ce cours ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ course.id) }}">
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Aucun cours.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        {% if totalPages > 1 %}
+            <div class="pagination">
+                {% for p in 1..totalPages %}
+                    {% if p == page %}
+                        <span class="current">{{ p }}</span>
+                    {% else %}
+                        <a href="{{ path('course_index', {page: p, q: search}) }}">{{ p }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

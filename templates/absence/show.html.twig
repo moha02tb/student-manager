@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails absence{% endblock %}
+
+{% block body %}
+    <h1>Absence #{{ absence.id }}</h1>
+
+    <p>Date : {{ absence.date ? absence.date|date('Y-m-d H:i') : '' }}</p>
+    <p>Motif : {{ absence.reason }}</p>
+    <p>Étudiant : {{ absence.student }}</p>
+    <p>Cours : {{ absence.course }}</p>
+
+    {% if is_granted('ROLE_PROF') %}
+        <a href="{{ path('absence_edit', {'id': absence.id}) }}">Modifier</a>
+    {% endif %}
+    <a href="{{ path('absence_index') }}">Retour</a>
+{% endblock %}

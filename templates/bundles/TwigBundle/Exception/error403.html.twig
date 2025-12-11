@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès refusé{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1>Accès refusé</h1>
+        <p>Vous n'avez pas les droits pour accéder à cette page.</p>
+        {% if is_granted('ROLE_PROF') %}
+            <p>Si vous pensez que c'est une erreur, contactez l'administrateur.</p>
+        {% else %}
+            <p>Connectez-vous en tant que professeur pour continuer.</p>
+            <a class="button-link" href="{{ path('app_login') }}">Connexion</a>
+        {% endif %}
+    </div>
+{% endblock %}

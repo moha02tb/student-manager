@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block body %}
+    <h1>Tableau de bord</h1>
+
+    {% if isProf %}
+        <div class="cards">
+            <div class="card">
+                <div class="card-title">Étudiants</div>
+                <div class="card-value">{{ studentsCount }}</div>
+                <a class="button-link" href="{{ path('student_index') }}">Voir</a>
+            </div>
+            <div class="card">
+                <div class="card-title">Cours</div>
+                <div class="card-value">{{ coursesCount }}</div>
+                <a class="button-link" href="{{ path('course_index') }}">Voir</a>
+            </div>
+            <div class="card">
+                <div class="card-title">Absences</div>
+                <div class="card-value">{{ absencesCount }}</div>
+                <a class="button-link" href="{{ path('absence_index') }}">Voir</a>
+            </div>
+        </div>
+    {% elseif isStudent %}
+        <div class="card">
+            <div class="card-title">Espace étudiant</div>
+            {% if student %}
+                <p>Bienvenue {{ student.firstName }} {{ student.lastName }}.</p>
+                <p>Voici vos absences :</p>
+                <ul>
+                    {% for absence in studentAbsences %}
+                        <li>{{ absence.date|date('Y-m-d H:i') }} — {{ absence.reason }} ({{ absence.course }})</li>
+                    {% else %}
+                        <li>Aucune absence enregistrée.</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Votre compte n'est pas encore lié à un étudiant (email {{ app.user.userIdentifier }}).</p>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Bienvenue sur Student Manager.</p>
+    {% endif %}
+{% endblock %}

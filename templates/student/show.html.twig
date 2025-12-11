@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails étudiant{% endblock %}
+
+{% block body %}
+    <h1>{{ student.firstName }} {{ student.lastName }}</h1>
+    <p>Email : {{ student.email }}</p>
+
+    <h2>Absences</h2>
+    <ul>
+        {% for absence in student.absences %}
+            <li>{{ absence.date|date('Y-m-d H:i') }} — {{ absence.reason }} ({{ absence.course }})</li>
+        {% else %}
+            <li>Aucune absence</li>
+        {% endfor %}
+    </ul>
+
+    {% if is_granted('ROLE_PROF') %}
+        <a href="{{ path('student_edit', {'id': student.id}) }}">Modifier</a>
+    {% endif %}
+    <a href="{{ path('student_index') }}">Retour</a>
+{% endblock %}

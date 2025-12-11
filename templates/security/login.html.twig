@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+    <h1>Connexion</h1>
+
+    {% if error %}
+        <div class="flash flash-error">
+            {{ error.messageKey|trans(error.messageData, 'security') }}
+        </div>
+    {% endif %}
+
+    <div class="auth-grid">
+        <form method="post" action="{{ path('app_login') }}" class="auth-card">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <label for="email">Email ou identifiant</label>
+            <input type="text" value="{{ last_username }}" name="email" id="email" autocomplete="email" required autofocus>
+
+            <label for="password">Mot de passe</label>
+            <input type="password" name="password" id="password" autocomplete="current-password" required>
+
+            <input type="submit" value="Se connecter">
+        </form>
+    </div>
+{% endblock %}

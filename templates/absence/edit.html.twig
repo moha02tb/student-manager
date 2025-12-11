@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'absence{% endblock %}
+
+{% block body %}
+    <h1>Modifier l'absence</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">Mettre à jour</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('absence_index') }}">Retour à la liste</a>
+{% endblock %}
